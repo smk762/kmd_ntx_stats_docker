@@ -17,7 +17,11 @@ jobs:
         strategy:
           max-parallel: 4
           matrix:
-            python-version: [3.8]
+            # Dockerfile is python:3.12. Django==3.2.25 only documents support
+            # through 3.10, but that pin installs and the existing test
+            # commands run on 3.12. Python 3.13 removes cgi, which Django 3.2
+            # still imports, so do not move past 3.12 without a Django upgrade.
+            python-version: ["3.12"]
             
         services:
             db:
@@ -35,11 +39,11 @@ jobs:
                   --health-retries 5
 
         steps:
-            - uses: actions/checkout@v2
-            - name: Set up Python 3.8
-              uses: actions/setup-python@v2
+            - uses: actions/checkout@v7
+            - name: Set up Python ${{ matrix.python-version }}
+              uses: actions/setup-python@v7
               with:
-                    python-version: 3.8
+                    python-version: ${{ matrix.python-version }}
             - name: Install Dependencies
               run: |
                     sudo apt-get install python3-dev build-essential libpq-dev libgnutls28-dev gcc default-libmysqlclient-dev build-essential python3-mysql.connector python3-pip libcurl4-openssl-dev libssl-dev -y
