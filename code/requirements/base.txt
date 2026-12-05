@@ -2,7 +2,7 @@ testresources==2.0.1
 Django==3.2.25
 psycopg2>=2.7,<3.0
 mysql-connector-python==8.0.30
-djangorestframework==3.11.2
+djangorestframework==3.18.2
 markdown
 slick-bitcoinrpc==0.1.4
 requests==2.31.0
